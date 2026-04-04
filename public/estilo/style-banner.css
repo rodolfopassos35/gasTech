@@ -135,6 +135,7 @@ header.topo {
 
 .links-banner nav {
     display: flex;
+    justify-content: center;
     gap: 2rem;
     margin: 2rem;
 }
@@ -249,9 +250,74 @@ header.topo {
 }
 
 
-@media (max-width:375px) {
+/* Media Query Unificada para Mobile (até 600px) */
+@media (max-width: 600px) {
+    header.topo {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 1rem;
+    }
+
+    .logo img {
+        width: 180px;
+        margin-top: 0;
+    }
+
+    .links-topo {
+        margin-top: 10px;
+    }
+
+    /* Ajuste da Seção de Links do Banner */
+    .links-banner {
+        margin-top: 20px;
+    }
+
     .links-banner nav {
-        padding-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        width: 90%;
+        max-width: 450px;
+        margin: -40px auto -20px auto;
+        padding: 10px;
+    }
+
+    .links-banner nav a {
+        font-size: 0.85rem;
+        padding: 10px 5px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 6px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .caixa-paragrafo-banner {
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+/* Ajustes finos para telas muito pequenas (abaixo de 375px) */
+@media (max-width: 375px) {
+    .logo img {
+        width: 150px;
+    }
+
+    .links-banner nav {
+        gap: 5px;
+    }
+
+    .links-banner nav a {
+        font-size: 0.75rem;
+    }
+}
+
+/* @media (max-width:375px) {
+    .links-banner nav {
+        padding-top: 120px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
     }
 }
 
@@ -271,45 +337,80 @@ header.topo {
         height: max-content;
         padding-left: 10px;
     }
-}
 
-@media (max-width:600px) {
-    .caixa-paragrafo-banner {
-        width: 80%;
-    }
-
-    .conteudo-banner button {
-        margin-top: 1rem;
-    }
-
-    .links-banner {
-        margin-top: -8rem;
-    }
-
-    .topo {
-        height: 150px;
-    }
-
-    header.topo {
-        flex-direction: column;
-        align-items: center;
+    .links-banner nav {
+        display: flex;
+        flex-wrap: wrap;
+        /* Essencial: permite quebrar linha se não couber *
         justify-content: center;
+        gap: 8px;
+        /* Espaço equilibrado entre os botões *
+        width: 95%;
+        /* Usa quase toda a largura da tela *
+        max-width: 450px;
+        /* Limite para não ficar largo demais em tablets *
+        margin: 0 auto;
+        /* Centraliza o container *
+        padding: 10px;
+        padding-top: 50px;
+    }
+
+    .links-banner nav a {
+        text-decoration: none;
+        color: #fff;
+        font-size: clamp(0.75rem, 3vw, 0.9rem);
+        /* Fonte fluida: diminui em telas micro *
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        /* Borda discreta em vez de verde *
+        border-radius: 5px;
+        background: rgba(0, 0, 0, 0.2);
+        white-space: nowrap;
+        /* Impede que o texto de um único botão quebre *
+        transition: all 0.3s ease;
+        flex: 1 1 auto;
+        /* Faz os botões crescerem para preencher o espaço *
         text-align: center;
-        padding: 1rem;
     }
 
-    .logo img {
-        margin-top: 2rem;
-    }
+    @media (max-width:600px) {
+        .caixa-paragrafo-banner {
+            width: 80%;
+        }
 
-    .links-topo {
-        width: auto;
-        height: 50px;
-        margin: 0;
-    }
+        .conteudo-banner button {
+            margin-top: 1rem;
+        }
 
-    .links-topo nav {
-        justify-content: center;
-        gap: 1.5rem;
+        .links-banner {
+            margin-top: -8rem;
+        }
+
+        .topo {
+            height: 150px;
+        }
+
+        header.topo {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .logo img {
+            margin-top: 2rem;
+        }
+
+        .links-topo {
+            width: auto;
+            height: 50px;
+            margin: 0;
+        }
+
+        .links-topo nav {
+            justify-content: center;
+            gap: 1.5rem;
+        }
     }
-}
+} */

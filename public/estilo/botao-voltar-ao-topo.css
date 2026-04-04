@@ -1,0 +1,76 @@
+.back-to-top {
+    position: fixed;
+    bottom: 60px;
+    /* Alinhado verticalmente com o Whats */
+    left: 20px;
+    /* Mantido na esquerda para equilíbrio visual */
+    width: 38px;
+    /* Ligeiramente maior para facilitar o toque no mobile */
+    height: 38px;
+    background-color: var(--dark-bg);
+    /* Use a cor escura do seu :root, ex: #2c3e50 */
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    /* Círculo perfeito para modernizar */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    /* Ícone um pouco mais imponente */
+    z-index: 9999;
+    /* Mantém a prioridade máxima */
+
+    /* Sombras suaves para dar profundidade (efeito neumorfismo leve) */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    /* Transições suaves para todos os efeitos */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Animação com "bounce" leve */
+
+    /* Estado inicial escondido */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.7) translateY(20px);
+    /* Começa menor e abaixo */
+}
+
+/* Estado Visível (Animação de entrada) */
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+    /* Sobe e cresce para o tamanho normal */
+}
+
+/* Efeito de Hover (O "Tchan" do botão) */
+.back-to-top:hover {
+    background-color: var(--primary-color);
+    /* Laranja da GasTech ao passar o mouse */
+    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.3);
+    /* Sombra laranja brilhante */
+    transform: translateY(-2px);
+    /* Flutua um pouco mais */
+}
+
+@media (max-width: 600px) {
+    .back-to-top {
+        bottom: 60px;
+        /* Reduzi a distância do fundo para não cobrir tanto texto */
+        left: 15px;
+        width: 38px;
+        /* Tamanho menor e mais delicado */
+        height: 38px;
+        background-color: rgba(44, 62, 80, 0.3);
+        /* Transparência de 70% (fica quase invisível) */
+        font-size: 1rem;
+    }
+
+    /* Quando o usuário tocar no botão, ele ganha cor para confirmar a ação */
+    .back-to-top:active,
+    .back-to-top:hover {
+        background-color: var(--primary-color);
+        opacity: 1;
+    }
+}
