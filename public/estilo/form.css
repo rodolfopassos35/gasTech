@@ -1,3 +1,11 @@
+/* Força os elementos de form a usarem a Montserrat do resto do site */
+#form-contato input,
+#form-contato textarea,
+#form-contato button,
+#form-contato label {
+    font-family: 'Montserrat', sans-serif;
+}
+
 #form-contato {
     width: 800px;
     margin: 20px auto 50px;

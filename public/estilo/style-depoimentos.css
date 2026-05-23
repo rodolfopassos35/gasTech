@@ -10,7 +10,7 @@
     padding: 100px 20px;
     background-color: var(--bg-section);
     overflow: hidden;
-    height: 120vh;
+    /* REMOVIDO: height: 120vh retirado para evitar quebras de layout e conteúdos ocultos */
 }
 
 #depoimentos h2 {
@@ -18,6 +18,8 @@
     text-align: center;
     margin: -80px auto 25px auto;
     z-index: 3;
+    font-weight: 800;
+    /* OPCIONAL: Força o h2 no peso máximo para combinar com o h1 do banner */
 }
 
 .depoimentos-grid {
@@ -71,33 +73,25 @@
     flex-grow: 1;
 }
 
-/* Base das Aspas */
+/* Base das Aspas - Nota: o uso do Serifado "Georgia" aqui está correto por estética */
 .conteudo::before {
     content: '“';
     position: absolute;
     top: -10px;
-    /* Ajustado para flutuar melhor */
     left: 5px;
-    /* Ajustado para não colar na borda */
     font-size: 10rem;
-    /* Aumentei para ficar bem impactante */
     color: rgba(255, 102, 0, 0.15);
-    /* Cor suave fixa */
     font-family: Georgia, serif;
     font-weight: bold;
     line-height: 1;
     z-index: 0;
     transition: all 0.5s ease;
-    /* Permite que a animação seja suave */
     pointer-events: none;
-    /* Garante que não atrapalhe cliques */
 }
 
-/* Gatilho da Animação no Hover */
 .depoimento-card:hover .conteudo::before {
     transform: rotate(-15deg) scale(1.1);
     color: rgba(255, 102, 0, 0.3);
-    /* Dá um leve destaque no hover */
 }
 
 .estrelas {
@@ -115,6 +109,8 @@
     font-size: 0.98rem;
     position: relative;
     z-index: 1;
+    font-weight: 400;
+    /* Garante o peso padrão da Montserrat */
 }
 
 .autor {
@@ -127,7 +123,8 @@
     display: block;
     color: var(--dark-bg);
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 700;
+    /* ALTERADO: Mudado de 600 para 700 para consistência técnica */
     margin-bottom: 3px;
 }
 
@@ -135,6 +132,7 @@
     color: var(--primary-color);
     font-size: 0.8rem;
     font-weight: 700;
+    /* MANTIDO: Peso 700 mapeado perfeitamente */
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -143,16 +141,13 @@
 .reveal {
     opacity: 0;
     transform: translateY(30px);
-    /* Começa um pouco abaixo */
     transition: all 0.8s ease-out;
-    /* Velocidade da revelação */
 }
 
 /* Estado Ativo (Quando o JS entra em ação) */
 .reveal.active {
     opacity: 1;
     transform: translateY(0);
-    /* Sobe para a posição original */
 }
 
 @media (max-width: 768px) {

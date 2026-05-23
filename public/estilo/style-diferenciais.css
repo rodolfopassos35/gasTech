@@ -27,15 +27,20 @@
     font-size: clamp(2rem, 5vw, 3rem);
     color: var(--dark-text);
     margin-bottom: 20px;
+    font-weight: 800;
+    /* Garante o peso forte da Montserrat para títulos principais */
 }
 
 .cabecalho-diferenciais b {
     color: var(--primary-blue);
+    font-weight: 800;
 }
 
 .paragrafo-destaque {
     line-height: 1.6;
     color: #555;
+    font-weight: 400;
+    /* Peso padrão limpo para leitura */
 }
 
 /* Grid de Métricas */
@@ -67,7 +72,7 @@
     border-color: var(--primary-orange);
 }
 
-.icon-wrapper i {
+.cards-diferenciais i {
     font-size: 28px;
     color: var(--primary-blue);
     margin-bottom: 20px;
@@ -76,14 +81,15 @@
 .numero {
     font-size: 2.5rem;
     font-weight: 800;
+    /* MANTIDO: Peso máximo mapeado */
     color: var(--primary-orange);
-    /* Destaque técnico em laranja */
     margin-bottom: 10px;
 }
 
 .texto {
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 700;
+    /* ALTERADO: Mudado de 500 para 700 para consistência com o Font Face */
     color: #666;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -107,8 +113,8 @@
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     border-left: 6px solid var(--primary-blue);
-    /* Identidade visual forte */
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
+    /* Transiciona todas as propriedades suavemente */
 }
 
 .cards-inferiores:hover {
@@ -121,23 +127,38 @@
     padding: 20px;
     border-radius: 15px;
     margin-right: 25px;
+    transition: background 0.3s ease;
+}
+
+.cards-inferiores:hover .icon-box {
+    background: rgba(255, 102, 0, 0.08);
+    /* Sutil detalhe: o fundo do ícone acompanha a cor no hover */
 }
 
 .icon-box i {
     font-size: 32px;
     color: var(--primary-blue);
+    transition: color 0.3s ease;
+}
+
+.cards-inferiores:hover .icon-box i {
+    color: var(--primary-orange);
+    /* O ícone também muda para laranja no hover */
 }
 
 .cards-inferiores h3 {
     font-size: 1.4rem;
     color: var(--dark-text);
     margin-bottom: 8px;
+    font-weight: 700;
+    /* Força o peso correto */
 }
 
 .cards-inferiores p {
     font-size: 1rem;
     color: #555;
     line-height: 1.5;
+    font-weight: 400;
 }
 
 /* Responsividade */
@@ -155,6 +176,15 @@
     .cards-inferiores {
         flex-direction: column;
         text-align: center;
+        border-left: none;
+        /* AJUSTE: Remove a borda lateral no mobile... */
+        border-top: 6px solid var(--primary-blue);
+        /* ...e joga para o topo para balancear o design centralizado */
+    }
+
+    .cards-inferiores:hover {
+        border-top-color: var(--primary-orange);
+        /* Mantém o efeito de hover no topo */
     }
 
     .icon-box {

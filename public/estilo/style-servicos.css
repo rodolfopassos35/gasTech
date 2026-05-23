@@ -2,6 +2,8 @@
     height: auto;
     width: 100%;
     background-color: #fff;
+    margin-top: 50px;
+    border: 2px solid transparent;
 }
 
 .secao-servicos h2 {
@@ -9,12 +11,13 @@
     text-align: center;
     margin: 60px auto 25px auto;
     z-index: 3;
+    font-weight: 800;
+    /* ALTERADO: Força o peso máximo da Montserrat para títulos de seções */
 }
 
 .secao-servicos p {
     max-width: 800px;
 }
-
 
 .paragrafo-destaque {
     font-size: clamp(1.2rem, 3vw, 1.4rem);
@@ -23,240 +26,106 @@
     text-align: center;
     margin: 0 auto;
     color: rgb(90, 88, 88);
+    font-weight: 400;
+    /* Garante o peso limpo para blocos de texto maiores */
 }
 
-b {
+/* Escopado para aplicar o azul apenas dentro desta seção, evitando quebras globais */
+.secao-servicos b {
     color: rgb(52, 114, 206);
 }
 
 .caixa-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    padding: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
     max-width: 1200px;
     margin: 0 auto;
     height: auto;
 }
 
 .card {
-    height: 400px;
-    max-width: 400px;
-    padding: 10px;
-    border-radius: 10px;
-    transition: all 0.5s ease-in-out;
-    border: 1px solid rgba(119, 117, 117, 0.39);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .card:hover {
-    box-shadow: 1px 10px 20px 5px #d4cfcf;
-    background-color: rgba(229, 238, 238, 0.342);
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    border-color: #ff6600;
+    /* Laranja da marca no hover */
 }
 
 .card img {
     width: 80px;
     height: 80px;
     object-fit: cover;
-    margin: 10px auto;
+    margin: 10px auto 20px auto;
+    /* Aumentado levemente a margem inferior para dar respiro */
     transition: transform 0.3s ease-in-out;
 }
 
+.card:hover .card img {
+    transform: scale(1.05);
+    /* Sutil efeito de zoom na imagem/ícone quando o usuário passa o mouse no card */
+}
+
+/* Mantendo a classe específica caso use em algum card com calculadora de orçamentos */
 .icon-calculadora {
     width: 100px;
     height: 100px;
 }
 
 .card h3 {
-    font-size: 1.3rem;
-    margin: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    /* MANTIDO: Peso mapeado perfeitamente */
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    text-align: center;
+    /* Centraliza o título para acompanhar o fluxo da imagem */
 }
 
 .card p {
-    font-size: 1.2rem;
-    color: rgb(90, 88, 88);
-    margin: 0 10px 15px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 20px;
+    /* Espaço antes do bloco de inclusões */
 }
 
+/* Ajuste no "inclui:" */
 .card span {
-    font-weight: 500;
-    margin-left: 10px;
+    color: #ff6600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    /* MANTIDO: Peso mapeado perfeitamente */
+    letter-spacing: 1px;
+    display: block;
+    margin-top: auto;
+    /* CORREÇÃO DE ALINHAMENTO: Joga o bloco de lista para o rodapé do card, mantendo o alinhamento horizontal perfeito entre cards diferentes */
+    padding-top: 15px;
 }
 
 .card ul {
     padding-left: 5px;
-    margin: 0;
+    margin: 10px 0 0 0;
     list-style-position: inside;
     box-sizing: border-box;
 }
 
 .card li {
-    margin: 10px;
-    font-size: 1rem;
+    margin: 8px 0;
+    font-size: 0.95rem;
     color: rgb(65, 65, 65);
-}
-
-.nossos-servicos-fundo-preto {
-    width: 100%;
-    height: auto;
-    /* background-color: #000; */
-    background: url('../assets/imagem-fogao.webp');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    object-fit: cover;
-}
-
-.nossos-servicos-fundo-preto::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.753);
-    z-index: 1;
-}
-
-.nossos-servicos-fundo-preto {
-    position: relative;
-    z-index: 2;
-}
-
-.nossos-servicos-fundo-preto h3 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: #fff;
-    text-align: center;
-    width: 100%;
-    margin: 5rem auto 1rem;
-    z-index: 3;
-    position: relative;
-}
-
-.nossos-servicos-fundo-preto p {
-    text-align: center;
-    color: #fff;
-    font-size: clamp(1.2rem, 3vw, 1.4rem);
-    max-width: 100%;
-    margin: 0 auto;
-    z-index: 3;
-    position: relative;
-}
-
-.conteudo-fundo-preto {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: auto;
-}
-
-.conteudo-fundo-preto figure {
-    width: 100%;
-    height: auto;
-    margin: 5rem auto;
-    gap: 5px;
-}
-
-
-.carrossel-wrapper {
-    z-index: 3;
-    position: relative;
-    max-width: 100%;
-    overflow: hidden;
-    padding: 20px;
-}
-
-.carrossel-container {
-    overflow: hidden;
-    touch-action: pan-y;
-    width: 99%;
-    margin: 0 auto;
-}
-
-.carrossel {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
-    will-change: transform;
-}
-
-.carrossel img {
-    width: 300px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    flex-shrink: 0;
-    margin: 0 5px;
-    transition: transform 0.3s ease-in-out;
-}
-
-.carrossel img:hover {
-    transform: scale(1.05);
-}
-
-.seta-esquerda,
-.seta-direita {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.8);
-    border: none;
-    font-size: 2rem;
-    cursor: pointer;
-    padding: 10px;
-    border-radius: 50%;
-    z-index: 10;
-    transition: background 0.3s ease;
-}
-
-.seta-esquerda:hover,
-.seta-direita:hover {
-    background: #ffc107;
-}
-
-.seta-esquerda {
-    left: 10px;
-}
-
-.seta-direita {
-    right: 10px;
-}
-
-.paginadores {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-    display: none;
-}
-
-.paginador {
-    height: 10px;
-    width: 10px;
-    background-color: #bbb;
-    border-radius: 50%;
-    margin: 0 5px;
-    transition: background-color 0.3s ease;
-}
-
-.paginador.ativo {
-    background-color: #ffc107;
-}
-
-@media (max-width: 900px) {
-    .caixa-cards {
-        grid-template-columns: repeat(2, 1fr);
-        /* 2 colunas */
-    }
-}
-
-@media (max-width: 600px) {
-    .caixa-cards {
-        grid-template-columns: 1fr;
-        /* 1 coluna */
-    }
-
-    .carrossel img {
-        max-width: 80vw;
-        height: 250px;
-    }
-
-    .paginadores {
-        display: flex;
-    }
+    font-weight: 400;
 }

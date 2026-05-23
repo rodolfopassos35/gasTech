@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-
 .roda-pe {
     background-color: #000;
     padding: 30px 15px;
     color: #fff;
-    font-family: 'Roboto', sans-serif;
-    border-top: 1.8mm ridge #a793933d;
+    font-family: 'Montserrat', sans-serif;
+    border-top: 1px solid rgba(167, 147, 147, 0.2);
 }
 
 .conteudo-roda-pe {
@@ -16,15 +14,13 @@
     text-align: center;
 }
 
-.titulo-roda-pe h1 {
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-}
-
-.titulo-roda-pe p {
+.titulo-roda-pe .paragrafo-info-footer {
     font-size: 1.1rem;
-    padding: 0 10px;
-    margin-top: 10px;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: 0.1rem;
+    font-weight: 700;
+    margin-top: 20px;
 }
 
 .links-navegacao-roda-pe ul {
@@ -40,14 +36,15 @@
 
 .links-navegacao-roda-pe a {
     color: #fff;
-    text-decoration: none;
     font-size: 1.1rem;
-    transition: color 0.3s;
+    text-decoration: none;
+    transition: color 0.3s ease;
     background: transparent;
+    font-weight: 700;
 }
 
 .links-navegacao-roda-pe a:hover {
-    color: #0d3ca0;
+    color: #ff9800;
 }
 
 .agrupa-links-redes-sociais {
@@ -106,7 +103,6 @@
     font-size: clamp(14px, 2.5vw, 18px);
 }
 
-
 /* Hover */
 .redes-sociais-roda-pe a:hover {
     transform: scale(1.1);
@@ -117,6 +113,7 @@
     text-align: center;
     margin-top: 10px;
     font-family: 'Roboto', sans-serif;
+    /* Lembre-se de unificar a chamada da Roboto no seu <link> do HTML principal se for mantê-la */
     font-size: 1.2rem;
     color: #ffffff;
     opacity: 0.85;
@@ -129,6 +126,7 @@
     align-items: center;
     gap: 8px;
     transition: opacity 0.3s ease;
+    font-weight: 400;
 }
 
 .footer-email a:hover {
@@ -149,6 +147,7 @@
     font-size: 1rem;
     color: #fff;
     padding-top: 20px;
+    font-weight: 400;
 }
 
 .ecopy::before {
@@ -156,10 +155,12 @@
     display: block;
     width: 100%;
     height: 1px;
-    background-color: #fff;
+    background-color: rgba(255, 255, 255, 0.2);
+    /* ALTERADO: Uma linha branca pura com opacidade fica muito mais suave sobre o fundo preto */
     margin: 0 auto 15px;
 }
 
+/* Responsividade Desktop */
 @media (min-width: 768px) {
     .conteudo-roda-pe {
         flex-direction: row;
@@ -171,9 +172,15 @@
     }
 
     .titulo-roda-pe,
-    .agrupa-links-navegacao,
+    .links-navegacao-roda-pe,
+    /* CORREÇÃO: Alinhado o seletor correto para a coluna de links */
     .agrupa-links-redes-sociais {
         width: 30%;
+    }
+
+    .links-navegacao-roda-pe li {
+        text-align: left;
+        /* No desktop, os links alinham à esquerda acompanhando o título */
     }
 
     .redes-sociais-roda-pe {
@@ -181,19 +188,26 @@
         gap: 15px;
     }
 
-
     .ecopy {
         padding: 10px 0;
     }
 
     .ecopy::before {
-        width: 85%;
+        width: 100%;
+        /* Expande a linha divisória no desktop para abraçar o layout de ponta a ponta */
         margin-bottom: 10px;
     }
 }
 
+/* Responsividade Mobile Pequeno */
 @media (max-width: 414px) {
     .ecopy p {
         font-size: 0.9rem;
+    }
+
+    .conteudo-roda-pe .logo {
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
     }
 }

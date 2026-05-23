@@ -1,19 +1,20 @@
 .contato {
     height: auto;
     width: 100%;
-    background-image: url('../assets/imagem-logo1.webp');
+    background-image: url('../assets/logo-form.jpeg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    object-fit: cover;
     position: relative;
+    padding: 4rem 0;
 }
 
+/* Camada escura que fica entre a imagem e o texto */
 .contato::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.466);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85));
     z-index: 1;
 }
 
@@ -24,50 +25,94 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
+    z-index: 2;
 }
 
 .conteudo-contato h2 {
     color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
     font-size: clamp(2rem, 5vw, 3.5rem);
-    margin-top: 4rem;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     text-align: center;
     padding: 0 5px;
-    z-index: 2;
-    position: relative;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .conteudo-contato p {
-    font-size: clamp(1.4rem, 3vw, 1.4rem);
-    color: #fff;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 40px;
     padding: 5px;
     width: 90%;
+    max-width: 800px;
     text-align: center;
-    z-index: 2;
-    position: relative;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
 }
 
+/* Labels do formulário */
+
+.conteudo-contato label,
+.conteudo-contato .form-group label {
+    color: #ffffff !important;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    display: block;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Inputs com melhor feedback visual */
+.conteudo-contato input,
+.conteudo-contato textarea {
+    font-family: inherit;
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid rgba(255, 152, 0, 0.3) !important;
+    border-radius: 6px;
+    padding: 12px;
+    transition: border-color 0.3s ease;
+}
+
+.conteudo-contato input:focus,
+.conteudo-contato textarea:focus {
+    border-color: #ff9800 !important;
+    outline: none;
+}
+
+/* Seus Botões originais (WhatsApp e E-mail) */
 .conteudo-contato button {
+    font-family: inherit;
     padding: 15px 30px;
     font-size: 1.1rem;
+    font-weight: 700;
     background-color: #A32D00;
     border: none;
     border-radius: 30px;
     color: #fff;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .conteudo-contato button:hover {
     background-color: #e03e00;
+    transform: translateY(-2px);
 }
 
-@media(max-width:600px) {
+/* --- Responsividade Inteligente --- */
+@media(max-width: 768px) {
     .contato {
-        margin-top: 3rem;
-        background-size: 100% 100%;
-        background-position: center;
-        background-repeat: no-repeat;
+        padding: 2.5rem 0;
+    }
+
+    .botoes-contato {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
     }
 }

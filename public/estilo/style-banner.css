@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-
 * {
     margin: 0;
     padding: 0;
@@ -9,7 +7,9 @@
 body,
 html {
     height: 100%;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #0f0f0f;
 }
 
 a {
@@ -17,11 +17,16 @@ a {
     color: inherit;
 }
 
-/* Seção banner */
+/* --- Seção Banner/Hero --- */
 .secao-banner {
     position: relative;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 90px;
     overflow: hidden;
 }
 
@@ -34,7 +39,7 @@ a {
     object-fit: cover;
     object-position: center;
     z-index: 0;
-    filter: brightness(0.4);
+    filter: brightness(0.35);
 }
 
 .efeito-overlay {
@@ -43,155 +48,193 @@ a {
     left: 0;
     height: 100%;
     width: 100%;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.397), rgba(0, 0, 0, 0.3));
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
     z-index: 1;
 }
 
+/* --- Cabeçalho Fixo (Header) --- */
+
 header.topo {
-    position: relative;
-    z-index: 2;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
     width: 100%;
-    padding: 1rem 2rem;
+    padding: 0.8rem 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(5px);
-    min-height: 80px;
+    background-color: rgba(15, 15, 15, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 85px;
+    transition: transform 0.3s ease-in-out;
+    /* mantido o transition */
+}
+
+header.topo.escondido {
+    transform: translateY(-100%) !important;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    gap: 0.8rem;
+    /* Espaçamento idêntico em qualquer lugar do site */
+    width: 300px;
+    /* Largura unificada */
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+    text-shadow: 0 4px 12px #ff9800;
 }
 
 .logo img {
-    height: 60px;
-    width: 220px;
-    margin: 1%;
-    filter: drop-shadow(1px 1px 2px black);
+    filter: drop-shadow(0px 0px 8px rgba(255, 152, 0, 0.3));
+    width: 55px;
+    height: 55px;
+    display: block;
 }
 
+.logo p {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    /* CORREÇÃO: Garante que nenhuma margem residual quebre o alinhamento no rodapé */
+}
+
+.logo-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    /* MANTIDO: Peso máximo mapeado da Montserrat */
+    color: white;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.logo-tech-line {
+    font-size: 0.65rem;
+    color: #ff9800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 400;
+    /* MANTIDO: Peso leve mapeado da Montserrat */
+}
+
+/* Menu de Navegação Principal */
+
+.menu-principal {
+    display: flex;
+    gap: 30px;
+}
+
+.menu-principal a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.menu-principal a:hover {
+    color: #ff9800;
+}
+
+/* Redes Sociais no Topo */
 .links-topo {
-    width: 300px;
-    height: 50px;
+    display: flex;
+    align-items: center;
 }
 
 .links-topo nav {
-    width: 100%;
-    height: 100%;
     display: flex;
-    justify-content: space-around;
+    gap: 1.2rem;
     align-items: center;
-    gap: 1rem;
-
 }
 
-/* Estilo base dos ícones */
 .links-topo a i {
-    font-size: clamp(14px, 2.5vw, 16px);
-    color: #fff;
-    transition: color 0.3s ease;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
 }
 
-/* Instagram: gradiente vibrante */
-.links-topo a[href*="instagram"] {
-    color: #fff;
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-    border-radius: 50%;
-    padding: 5px 7px;
+.links-topo a:hover i {
+    color: #ff9800;
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px rgba(255, 152, 0, 0.6));
 }
 
-/* Facebook: azul oficial */
-.links-topo a[href*="facebook"] {
-    color: #fff;
-    background-color: #1877f2;
-    border-radius: 50%;
-    padding: 5px 9px;
-}
-
-/* WhatsApp: verde oficial */
-.links-topo a[href*="wa.me"] {
-    color: #fff;
-    background-color: #25d366;
-    border-radius: 50%;
-    padding: 5px 7px;
-}
-
-/* Efeito hover para todos */
-.links-topo a:hover {
-    filter: brightness(1.2);
-    transform: scale(1.05);
-}
-
-
+/* --- Conteúdo Centralizado do Banner --- */
 .conteudo-banner {
     position: relative;
     z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 2rem 5%;
     text-align: center;
-    height: 80%;
-    color: white;
-    padding: 1rem;
-}
-
-.links-banner nav {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin: 2rem;
-}
-
-.links-banner a {
-    color: white;
-    font-weight: bold;
-    font-size: 1.1rem;
-    transition: all 0.3s ease-in-out;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.links-banner a:hover {
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 69, 0, 0.8);
-    text-decoration: underline;
-    transform: scale(1.05);
 }
 
 .conteudo-banner h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: 1px;
-    margin: 2rem auto 0.1rem;
-    text-shadow: 2px 2px 5px black;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+.conteudo-banner h1 span {
+    color: #ff9800;
 }
 
 .conteudo-banner p {
-    max-width: 700px;
-    margin: 2rem auto;
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
     line-height: 1.6;
-    letter-spacing: 2px;
-    text-shadow: 1px 1px 3px black;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
 }
 
+/* Botão de Call to Action (CTA) */
 .conteudo-banner button {
-    padding: 15px 30px;
-    font-size: 1.1rem;
-    letter-spacing: 2px;
-    background-color: #A32D00;
+    font-family: inherit;
+    background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+    color: #ffffff;
+    padding: 1.2rem 2.8rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     border: none;
-    border-radius: 30px;
-    color: #fff;
+    border-radius: 50px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    box-shadow: 0 10px 20px rgba(230, 81, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .conteudo-banner button:hover {
-    background-color: #e03e00;
+    transform: scale(1.03) translateY(-3px);
+    box-shadow: 0 15px 25px rgba(230, 81, 0, 0.5);
+    filter: brightness(1.1);
 }
 
+/* --- Widget Flutuante do WhatsApp --- */
 .icone-whats-animado {
     position: fixed !important;
-    bottom: 50px;
+    bottom: 40px;
     right: 20px;
-    /* O segredo: um valor absurdamente alto e isolado */
     z-index: 2147483647 !important;
     display: flex;
     align-items: center;
@@ -199,9 +242,6 @@ header.topo {
     transition: all 0.5s ease-in-out;
 }
 
-/* Garante que, quando o JS remover a classe 'escondido', ele apareça sobre tudo */
-
-/* Estado Visível (Quando o JS adicionar .mostrar ou remover .escondido) */
 .icone-whats-animado.mostrar,
 .icone-whats-animado:not(.escondido) {
     opacity: 1 !important;
@@ -218,11 +258,13 @@ header.topo {
 }
 
 .icone-whats-animado img {
-    width: 48px;
-    height: 48px;
-    animation: pulse 1.5s infinite;
+    width: 55px;
+    height: 55px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+    animation: pulse 2s infinite;
 }
 
+/* --- Animações --- */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -241,7 +283,7 @@ header.topo {
     }
 
     50% {
-        transform: scale(1.1);
+        transform: scale(1.08);
     }
 
     100% {
@@ -249,168 +291,73 @@ header.topo {
     }
 }
 
+/* --- Media Queries (Responsividade Celular) --- */
+@media (max-width: 992px) {
 
-/* Media Query Unificada para Mobile (até 600px) */
-@media (max-width: 600px) {
+    /* Esconde o menu de texto em tablets/celulares para evitar sobreposição */
+    .menu-principal {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
     header.topo {
-        height: auto;
-        flex-direction: column;
-        align-items: center;
-        padding: 1.5rem 1rem;
+        padding: 0.8rem 4%;
+        min-height: 75px;
     }
 
-    .logo img {
-        width: 180px;
-        margin-top: 0;
-    }
-
-    .links-topo {
-        margin-top: 10px;
-    }
-
-    /* Ajuste da Seção de Links do Banner */
-    .links-banner {
-        margin-top: 20px;
-    }
-
-    .links-banner nav {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-        width: 90%;
-        max-width: 450px;
-        margin: -40px auto -20px auto;
-        padding: 10px;
-    }
-
-    .links-banner nav a {
-        font-size: 0.85rem;
-        padding: 10px 5px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background: rgba(0, 0, 0, 0.3);
-        border-radius: 6px;
-        text-align: center;
-        white-space: nowrap;
-    }
-
-    .caixa-paragrafo-banner {
-        width: 90%;
-        margin: 0 auto;
-    }
-}
-
-/* Ajustes finos para telas muito pequenas (abaixo de 375px) */
-@media (max-width: 375px) {
-    .logo img {
-        width: 150px;
-    }
-
-    .links-banner nav {
-        gap: 5px;
-    }
-
-    .links-banner nav a {
-        font-size: 0.75rem;
-    }
-}
-
-/* @media (max-width:375px) {
-    .links-banner nav {
-        padding-top: 120px;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-    }
-}
-
-@media (max-width:480px) {
-    .popup-mensagem {
-        bottom: 10px;
-        right: 20px;
-        max-width: 80%;
-    }
-
-    .links-topo {
-        margin-top: 20%;
-    }
-
-    .logo img {
-        width: 200px;
-        height: max-content;
-        padding-left: 10px;
-    }
-
-    .links-banner nav {
-        display: flex;
-        flex-wrap: wrap;
-        /* Essencial: permite quebrar linha se não couber *
+    .logo {
         justify-content: center;
-        gap: 8px;
-        /* Espaço equilibrado entre os botões *
-        width: 95%;
-        /* Usa quase toda a largura da tela *
-        max-width: 450px;
-        /* Limite para não ficar largo demais em tablets *
+        align-items: center;
         margin: 0 auto;
-        /* Centraliza o container *
-        padding: 10px;
-        padding-top: 50px;
     }
 
-    .links-banner nav a {
-        text-decoration: none;
-        color: #fff;
-        font-size: clamp(0.75rem, 3vw, 0.9rem);
-        /* Fonte fluida: diminui em telas micro *
-        padding: 8px 12px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        /* Borda discreta em vez de verde *
-        border-radius: 5px;
-        background: rgba(0, 0, 0, 0.2);
-        white-space: nowrap;
-        /* Impede que o texto de um único botão quebre *
-        transition: all 0.3s ease;
-        flex: 1 1 auto;
-        /* Faz os botões crescerem para preencher o espaço *
-        text-align: center;
+    .logo img {
+        width: 45px;
+        height: 45px;
     }
 
-    @media (max-width:600px) {
-        .caixa-paragrafo-banner {
-            width: 80%;
-        }
-
-        .conteudo-banner button {
-            margin-top: 1rem;
-        }
-
-        .links-banner {
-            margin-top: -8rem;
-        }
-
-        .topo {
-            height: 150px;
-        }
-
-        header.topo {
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
-        }
-
-        .logo img {
-            margin-top: 2rem;
-        }
-
-        .links-topo {
-            width: auto;
-            height: 50px;
-            margin: 0;
-        }
-
-        .links-topo nav {
-            justify-content: center;
-            gap: 1.5rem;
-        }
+    .logo-title {
+        font-size: 1.25rem;
     }
-} */
+
+    .logo-tech-line {
+        font-size: 0.55rem;
+        letter-spacing: 1px;
+    }
+
+    .links-topo nav {
+        gap: 0.9rem;
+    }
+
+    .links-topo a i {
+        font-size: 1.1rem;
+    }
+
+    .conteudo-banner button {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+        width: 100%;
+        /* Botão ocupa toda a largura em telas muito pequenas */
+        max-width: 320px;
+    }
+
+    .icone-whats-animado {
+        bottom: 50px;
+        right: 15px;
+    }
+
+    .icone-whats-animado img {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Mantenha exatamente esta estrutura no final do seu arquivo CSS */
+html body header.topo {
+    transition: transform 0.3s ease-in-out !important;
+}
+
+html body header.topo.escondido {
+    transform: translateY(-100%) !important;
+}

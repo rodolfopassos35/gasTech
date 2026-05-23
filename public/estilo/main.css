@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-
 * {
     margin: 0;
     padding: 0;
@@ -9,7 +7,9 @@
 body,
 html {
     height: 100%;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #0f0f0f;
 }
 
 a {
@@ -17,11 +17,16 @@ a {
     color: inherit;
 }
 
-/* Seção banner */
+/* --- Seção Banner/Hero --- */
 .secao-banner {
     position: relative;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 90px;
     overflow: hidden;
 }
 
@@ -34,7 +39,7 @@ a {
     object-fit: cover;
     object-position: center;
     z-index: 0;
-    filter: brightness(0.4);
+    filter: brightness(0.35);
 }
 
 .efeito-overlay {
@@ -43,155 +48,193 @@ a {
     left: 0;
     height: 100%;
     width: 100%;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.397), rgba(0, 0, 0, 0.3));
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
     z-index: 1;
 }
 
+/* --- Cabeçalho Fixo (Header) --- */
+
 header.topo {
-    position: relative;
-    z-index: 2;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
     width: 100%;
-    padding: 1rem 2rem;
+    padding: 0.8rem 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(5px);
-    min-height: 80px;
+    background-color: rgba(15, 15, 15, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 85px;
+    transition: transform 0.3s ease-in-out;
+    /* mantido o transition */
+}
+
+header.topo.escondido {
+    transform: translateY(-100%) !important;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    gap: 0.8rem;
+    /* Espaçamento idêntico em qualquer lugar do site */
+    width: 300px;
+    /* Largura unificada */
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+    text-shadow: 0 4px 12px #ff9800;
 }
 
 .logo img {
-    height: 60px;
-    width: 220px;
-    margin: 1%;
-    filter: drop-shadow(1px 1px 2px black);
+    filter: drop-shadow(0px 0px 8px rgba(255, 152, 0, 0.3));
+    width: 55px;
+    height: 55px;
+    display: block;
 }
 
+.logo p {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    /* CORREÇÃO: Garante que nenhuma margem residual quebre o alinhamento no rodapé */
+}
+
+.logo-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    /* MANTIDO: Peso máximo mapeado da Montserrat */
+    color: white;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.logo-tech-line {
+    font-size: 0.65rem;
+    color: #ff9800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 400;
+    /* MANTIDO: Peso leve mapeado da Montserrat */
+}
+
+/* Menu de Navegação Principal */
+
+.menu-principal {
+    display: flex;
+    gap: 30px;
+}
+
+.menu-principal a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.menu-principal a:hover {
+    color: #ff9800;
+}
+
+/* Redes Sociais no Topo */
 .links-topo {
-    width: 300px;
-    height: 50px;
+    display: flex;
+    align-items: center;
 }
 
 .links-topo nav {
-    width: 100%;
-    height: 100%;
     display: flex;
-    justify-content: space-around;
+    gap: 1.2rem;
     align-items: center;
-    gap: 1rem;
-
 }
 
-/* Estilo base dos ícones */
 .links-topo a i {
-    font-size: clamp(14px, 2.5vw, 16px);
-    color: #fff;
-    transition: color 0.3s ease;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
 }
 
-/* Instagram: gradiente vibrante */
-.links-topo a[href*="instagram"] {
-    color: #fff;
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-    border-radius: 50%;
-    padding: 5px 7px;
+.links-topo a:hover i {
+    color: #ff9800;
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px rgba(255, 152, 0, 0.6));
 }
 
-/* Facebook: azul oficial */
-.links-topo a[href*="facebook"] {
-    color: #fff;
-    background-color: #1877f2;
-    border-radius: 50%;
-    padding: 5px 9px;
-}
-
-/* WhatsApp: verde oficial */
-.links-topo a[href*="wa.me"] {
-    color: #fff;
-    background-color: #25d366;
-    border-radius: 50%;
-    padding: 5px 7px;
-}
-
-/* Efeito hover para todos */
-.links-topo a:hover {
-    filter: brightness(1.2);
-    transform: scale(1.05);
-}
-
-
+/* --- Conteúdo Centralizado do Banner --- */
 .conteudo-banner {
     position: relative;
     z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 2rem 5%;
     text-align: center;
-    height: 80%;
-    color: white;
-    padding: 1rem;
-}
-
-.links-banner nav {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin: 2rem;
-}
-
-.links-banner a {
-    color: white;
-    font-weight: bold;
-    font-size: 1.1rem;
-    transition: all 0.3s ease-in-out;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.links-banner a:hover {
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 69, 0, 0.8);
-    text-decoration: underline;
-    transform: scale(1.05);
 }
 
 .conteudo-banner h1 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: 1px;
-    margin: 2rem auto 0.1rem;
-    text-shadow: 2px 2px 5px black;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+.conteudo-banner h1 span {
+    color: #ff9800;
 }
 
 .conteudo-banner p {
-    max-width: 700px;
-    margin: 2rem auto;
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
     line-height: 1.6;
-    letter-spacing: 2px;
-    text-shadow: 1px 1px 3px black;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
 }
 
+/* Botão de Call to Action (CTA) */
 .conteudo-banner button {
-    padding: 15px 30px;
-    font-size: 1.1rem;
-    letter-spacing: 2px;
-    background-color: #A32D00;
+    font-family: inherit;
+    background: linear-gradient(135deg, #ff9800 0%, #e65100 100%);
+    color: #ffffff;
+    padding: 1.2rem 2.8rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     border: none;
-    border-radius: 30px;
-    color: #fff;
+    border-radius: 50px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    box-shadow: 0 10px 20px rgba(230, 81, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .conteudo-banner button:hover {
-    background-color: #e03e00;
+    transform: scale(1.03) translateY(-3px);
+    box-shadow: 0 15px 25px rgba(230, 81, 0, 0.5);
+    filter: brightness(1.1);
 }
 
+/* --- Widget Flutuante do WhatsApp --- */
 .icone-whats-animado {
     position: fixed !important;
-    bottom: 50px;
+    bottom: 40px;
     right: 20px;
-    /* O segredo: um valor absurdamente alto e isolado */
     z-index: 2147483647 !important;
     display: flex;
     align-items: center;
@@ -199,9 +242,6 @@ header.topo {
     transition: all 0.5s ease-in-out;
 }
 
-/* Garante que, quando o JS remover a classe 'escondido', ele apareça sobre tudo */
-
-/* Estado Visível (Quando o JS adicionar .mostrar ou remover .escondido) */
 .icone-whats-animado.mostrar,
 .icone-whats-animado:not(.escondido) {
     opacity: 1 !important;
@@ -218,11 +258,13 @@ header.topo {
 }
 
 .icone-whats-animado img {
-    width: 48px;
-    height: 48px;
-    animation: pulse 1.5s infinite;
+    width: 55px;
+    height: 55px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+    animation: pulse 2s infinite;
 }
 
+/* --- Animações --- */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -241,7 +283,7 @@ header.topo {
     }
 
     50% {
-        transform: scale(1.1);
+        transform: scale(1.08);
     }
 
     100% {
@@ -249,174 +291,81 @@ header.topo {
     }
 }
 
+/* --- Media Queries (Responsividade Celular) --- */
+@media (max-width: 992px) {
 
-/* Media Query Unificada para Mobile (até 600px) */
-@media (max-width: 600px) {
+    /* Esconde o menu de texto em tablets/celulares para evitar sobreposição */
+    .menu-principal {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
     header.topo {
-        height: auto;
-        flex-direction: column;
-        align-items: center;
-        padding: 1.5rem 1rem;
+        padding: 0.8rem 4%;
+        min-height: 75px;
     }
 
-    .logo img {
-        width: 180px;
-        margin-top: 0;
-    }
-
-    .links-topo {
-        margin-top: 10px;
-    }
-
-    /* Ajuste da Seção de Links do Banner */
-    .links-banner {
-        margin-top: 20px;
-    }
-
-    .links-banner nav {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-        width: 90%;
-        max-width: 450px;
-        margin: -40px auto -20px auto;
-        padding: 10px;
-    }
-
-    .links-banner nav a {
-        font-size: 0.85rem;
-        padding: 10px 5px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background: rgba(0, 0, 0, 0.3);
-        border-radius: 6px;
-        text-align: center;
-        white-space: nowrap;
-    }
-
-    .caixa-paragrafo-banner {
-        width: 90%;
-        margin: 0 auto;
-    }
-}
-
-/* Ajustes finos para telas muito pequenas (abaixo de 375px) */
-@media (max-width: 375px) {
-    .logo img {
-        width: 150px;
-    }
-
-    .links-banner nav {
-        gap: 5px;
-    }
-
-    .links-banner nav a {
-        font-size: 0.75rem;
-    }
-}
-
-/* @media (max-width:375px) {
-    .links-banner nav {
-        padding-top: 120px;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-    }
-}
-
-@media (max-width:480px) {
-    .popup-mensagem {
-        bottom: 10px;
-        right: 20px;
-        max-width: 80%;
-    }
-
-    .links-topo {
-        margin-top: 20%;
-    }
-
-    .logo img {
-        width: 200px;
-        height: max-content;
-        padding-left: 10px;
-    }
-
-    .links-banner nav {
-        display: flex;
-        flex-wrap: wrap;
-        /* Essencial: permite quebrar linha se não couber *
+    .logo {
         justify-content: center;
-        gap: 8px;
-        /* Espaço equilibrado entre os botões *
-        width: 95%;
-        /* Usa quase toda a largura da tela *
-        max-width: 450px;
-        /* Limite para não ficar largo demais em tablets *
+        align-items: center;
         margin: 0 auto;
-        /* Centraliza o container *
-        padding: 10px;
-        padding-top: 50px;
     }
 
-    .links-banner nav a {
-        text-decoration: none;
-        color: #fff;
-        font-size: clamp(0.75rem, 3vw, 0.9rem);
-        /* Fonte fluida: diminui em telas micro *
-        padding: 8px 12px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        /* Borda discreta em vez de verde *
-        border-radius: 5px;
-        background: rgba(0, 0, 0, 0.2);
-        white-space: nowrap;
-        /* Impede que o texto de um único botão quebre *
-        transition: all 0.3s ease;
-        flex: 1 1 auto;
-        /* Faz os botões crescerem para preencher o espaço *
-        text-align: center;
+    .logo img {
+        width: 45px;
+        height: 45px;
     }
 
-    @media (max-width:600px) {
-        .caixa-paragrafo-banner {
-            width: 80%;
-        }
-
-        .conteudo-banner button {
-            margin-top: 1rem;
-        }
-
-        .links-banner {
-            margin-top: -8rem;
-        }
-
-        .topo {
-            height: 150px;
-        }
-
-        header.topo {
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
-        }
-
-        .logo img {
-            margin-top: 2rem;
-        }
-
-        .links-topo {
-            width: auto;
-            height: 50px;
-            margin: 0;
-        }
-
-        .links-topo nav {
-            justify-content: center;
-            gap: 1.5rem;
-        }
+    .logo-title {
+        font-size: 1.25rem;
     }
-} */.secao-servicos {
+
+    .logo-tech-line {
+        font-size: 0.55rem;
+        letter-spacing: 1px;
+    }
+
+    .links-topo nav {
+        gap: 0.9rem;
+    }
+
+    .links-topo a i {
+        font-size: 1.1rem;
+    }
+
+    .conteudo-banner button {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+        width: 100%;
+        /* Botão ocupa toda a largura em telas muito pequenas */
+        max-width: 320px;
+    }
+
+    .icone-whats-animado {
+        bottom: 50px;
+        right: 15px;
+    }
+
+    .icone-whats-animado img {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Mantenha exatamente esta estrutura no final do seu arquivo CSS */
+html body header.topo {
+    transition: transform 0.3s ease-in-out !important;
+}
+
+html body header.topo.escondido {
+    transform: translateY(-100%) !important;
+}.secao-servicos {
     height: auto;
     width: 100%;
     background-color: #fff;
+    margin-top: 50px;
+    border: 2px solid transparent;
 }
 
 .secao-servicos h2 {
@@ -424,12 +373,13 @@ header.topo {
     text-align: center;
     margin: 60px auto 25px auto;
     z-index: 3;
+    font-weight: 800;
+    /* ALTERADO: Força o peso máximo da Montserrat para títulos de seções */
 }
 
 .secao-servicos p {
     max-width: 800px;
 }
-
 
 .paragrafo-destaque {
     font-size: clamp(1.2rem, 3vw, 1.4rem);
@@ -438,100 +388,308 @@ header.topo {
     text-align: center;
     margin: 0 auto;
     color: rgb(90, 88, 88);
+    font-weight: 400;
+    /* Garante o peso limpo para blocos de texto maiores */
 }
 
-b {
+/* Escopado para aplicar o azul apenas dentro desta seção, evitando quebras globais */
+.secao-servicos b {
     color: rgb(52, 114, 206);
 }
 
 .caixa-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    padding: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
     max-width: 1200px;
     margin: 0 auto;
     height: auto;
 }
 
 .card {
-    height: 400px;
-    max-width: 400px;
-    padding: 10px;
-    border-radius: 10px;
-    transition: all 0.5s ease-in-out;
-    border: 1px solid rgba(119, 117, 117, 0.39);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .card:hover {
-    box-shadow: 1px 10px 20px 5px #d4cfcf;
-    background-color: rgba(229, 238, 238, 0.342);
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    border-color: #ff6600;
+    /* Laranja da marca no hover */
 }
 
 .card img {
     width: 80px;
     height: 80px;
     object-fit: cover;
-    margin: 10px auto;
+    margin: 10px auto 20px auto;
+    /* Aumentado levemente a margem inferior para dar respiro */
     transition: transform 0.3s ease-in-out;
 }
 
+.card:hover .card img {
+    transform: scale(1.05);
+    /* Sutil efeito de zoom na imagem/ícone quando o usuário passa o mouse no card */
+}
+
+/* Mantendo a classe específica caso use em algum card com calculadora de orçamentos */
 .icon-calculadora {
     width: 100px;
     height: 100px;
 }
 
 .card h3 {
-    font-size: 1.3rem;
-    margin: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    /* MANTIDO: Peso mapeado perfeitamente */
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    text-align: center;
+    /* Centraliza o título para acompanhar o fluxo da imagem */
 }
 
 .card p {
-    font-size: 1.2rem;
-    color: rgb(90, 88, 88);
-    margin: 0 10px 15px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 20px;
+    /* Espaço antes do bloco de inclusões */
 }
 
+/* Ajuste no "inclui:" */
 .card span {
-    font-weight: 500;
-    margin-left: 10px;
+    color: #ff6600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    /* MANTIDO: Peso mapeado perfeitamente */
+    letter-spacing: 1px;
+    display: block;
+    margin-top: auto;
+    /* CORREÇÃO DE ALINHAMENTO: Joga o bloco de lista para o rodapé do card, mantendo o alinhamento horizontal perfeito entre cards diferentes */
+    padding-top: 15px;
 }
 
 .card ul {
     padding-left: 5px;
-    margin: 0;
+    margin: 10px 0 0 0;
     list-style-position: inside;
     box-sizing: border-box;
 }
 
 .card li {
-    margin: 10px;
-    font-size: 1rem;
+    margin: 8px 0;
+    font-size: 0.95rem;
     color: rgb(65, 65, 65);
+    font-weight: 400;
+}:root {
+    --primary-orange: #ff6600;
+    /* Laranja da Logo */
+    --primary-blue: #175cf0;
+    /* Azul da Logo */
+    --dark-text: #1a1a1a;
+    --light-bg: #f8fcfc;
+    --white: #ffffff;
 }
 
-.nossos-servicos-fundo-preto {
+.secao-diferenciais {
+    padding: 80px 5%;
+    background-color: var(--light-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Cabeçalho mais leve */
+.cabecalho-diferenciais {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cabecalho-diferenciais h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--dark-text);
+    margin-bottom: 20px;
+    font-weight: 800;
+    /* Garante o peso forte da Montserrat para títulos principais */
+}
+
+.cabecalho-diferenciais b {
+    color: var(--primary-blue);
+    font-weight: 800;
+}
+
+.paragrafo-destaque {
+    line-height: 1.6;
+    color: #555;
+    font-weight: 400;
+    /* Peso padrão limpo para leitura */
+}
+
+/* Grid de Métricas */
+.agrupa-cards-diferenciais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
     width: 100%;
-    height: auto;
-    /* background-color: #000; */
-    background: url('../assets/imagem-fogao.webp');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    object-fit: cover;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.nossos-servicos-fundo-preto::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.753);
-    z-index: 1;
+.cards-diferenciais {
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.nossos-servicos-fundo-preto {
+.cards-diferenciais:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary-orange);
+}
+
+.cards-diferenciais i {
+    font-size: 28px;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.numero {
+    font-size: 2.5rem;
+    font-weight: 800;
+    /* MANTIDO: Peso máximo mapeado */
+    color: var(--primary-orange);
+    margin-bottom: 10px;
+}
+
+.texto {
+    font-size: 1rem;
+    font-weight: 700;
+    /* ALTERADO: Mudado de 500 para 700 para consistência com o Font Face */
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Cards Inferiores com Estilo "Glass" Sutil */
+.agrupa2cards {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.cards-inferiores {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border-left: 6px solid var(--primary-blue);
+    transition: all 0.3s ease;
+    /* Transiciona todas as propriedades suavemente */
+}
+
+.cards-inferiores:hover {
+    border-left-color: var(--primary-orange);
+    background: #fff;
+}
+
+.icon-box {
+    background: rgba(23, 92, 240, 0.08);
+    padding: 20px;
+    border-radius: 15px;
+    margin-right: 25px;
+    transition: background 0.3s ease;
+}
+
+.cards-inferiores:hover .icon-box {
+    background: rgba(255, 102, 0, 0.08);
+    /* Sutil detalhe: o fundo do ícone acompanha a cor no hover */
+}
+
+.icon-box i {
+    font-size: 32px;
+    color: var(--primary-blue);
+    transition: color 0.3s ease;
+}
+
+.cards-inferiores:hover .icon-box i {
+    color: var(--primary-orange);
+    /* O ícone também muda para laranja no hover */
+}
+
+.cards-inferiores h3 {
+    font-size: 1.4rem;
+    color: var(--dark-text);
+    margin-bottom: 8px;
+    font-weight: 700;
+    /* Força o peso correto */
+}
+
+.cards-inferiores p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .agrupa2cards {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .secao-diferenciais {
+        padding: 40px 5%;
+    }
+
+    .cards-inferiores {
+        flex-direction: column;
+        text-align: center;
+        border-left: none;
+        /* AJUSTE: Remove a borda lateral no mobile... */
+        border-top: 6px solid var(--primary-blue);
+        /* ...e joga para o topo para balancear o design centralizado */
+    }
+
+    .cards-inferiores:hover {
+        border-top-color: var(--primary-orange);
+        /* Mantém o efeito de hover no topo */
+    }
+
+    .icon-box {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+}.nossos-servicos-fundo-preto {
+    width: 100%;
     position: relative;
+    background: #000;
     z-index: 2;
+    overflow: hidden;
+    padding-bottom: 100px;
 }
 
 .nossos-servicos-fundo-preto h3 {
@@ -554,306 +712,222 @@ b {
     position: relative;
 }
 
-.conteudo-fundo-preto {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: auto;
-}
-
-.conteudo-fundo-preto figure {
-    width: 100%;
-    height: auto;
-    margin: 5rem auto;
-    gap: 5px;
-}
-
-
-.carrossel-wrapper {
-    z-index: 3;
-    position: relative;
-    max-width: 100%;
-    overflow: hidden;
-    padding: 20px;
-}
-
-.carrossel-container {
-    overflow: hidden;
-    touch-action: pan-y;
-    width: 99%;
-    margin: 0 auto;
-}
-
-.carrossel {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
-    will-change: transform;
-}
-
-.carrossel img {
+/* ==========================================================================
+    ESTRUTURA DO CARROSSEL (Efeito 3D Rotativo)
+   ========================================================================== */
+.content-all {
     width: 300px;
     height: 300px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    flex-shrink: 0;
-    margin: 0 5px;
-    transition: transform 0.3s ease-in-out;
+    perspective: 1500px;
+    position: relative;
+    margin: 80px auto;
+    z-index: 3;
 }
 
-.carrossel img:hover {
-    transform: scale(1.05);
-}
-
-.seta-esquerda,
-.seta-direita {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.8);
-    border: none;
-    font-size: 2rem;
-    cursor: pointer;
-    padding: 10px;
-    border-radius: 50%;
-    z-index: 10;
-    transition: background 0.3s ease;
-}
-
-.seta-esquerda:hover,
-.seta-direita:hover {
-    background: #ffc107;
-}
-
-.seta-esquerda {
-    left: 10px;
-}
-
-.seta-direita {
-    right: 10px;
-}
-
-.paginadores {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-    display: none;
-}
-
-.paginador {
-    height: 10px;
-    width: 10px;
-    background-color: #bbb;
-    border-radius: 50%;
-    margin: 0 5px;
-    transition: background-color 0.3s ease;
-}
-
-.paginador.ativo {
-    background-color: #ffc107;
-}
-
-@media (max-width: 900px) {
-    .caixa-cards {
-        grid-template-columns: repeat(2, 1fr);
-        /* 2 colunas */
-    }
-}
-
-@media (max-width: 600px) {
-    .caixa-cards {
-        grid-template-columns: 1fr;
-        /* 1 coluna */
-    }
-
-    .carrossel img {
-        max-width: 80vw;
-        height: 250px;
-    }
-
-    .paginadores {
-        display: flex;
-    }
-}.secao-diferenciais {
-    height: auto;
+.content-carrossel {
     width: 100%;
-    background-color: rgba(247, 255, 255, 0.342);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: rotar 20s linear infinite;
+    will-change: transform;
+    /* UNIFICADO AQUI: Melhor para a organização e minificação */
 }
 
-.cabecalho-diferenciais {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 3rem auto;
+@keyframes rotar {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
 }
 
-.cabecalho-diferenciais h2 {
-    font-size: clamp(1.7rem, 5vw, 3.5rem);
-    margin-bottom: 10px;
-    text-align: center;
+.content-carrossel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    -webkit-box-reflect: below 5px linear-gradient(transparent, transparent, rgba(255, 255, 255, 0.25));
 }
 
-.cabecalho-diferenciais p {
-    max-width: 880px;
-    font-size: clamp(1.2rem, 3vw, 1.4rem);
-    padding: 5px;
+.content-carrossel:hover {
+    animation-play-state: paused;
+    cursor: pointer;
 }
 
-.agrupa-cards-diferenciais {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-    height: auto;
-    max-width: 100%;
-    margin: 0 auto;
+.content-carrossel figure:hover img {
+    filter: brightness(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
 }
 
-.cards-diferenciais {
-    box-shadow: 0 0 5px rgb(133, 134, 133);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    border-radius: 20px;
-    background-color: #fff;
-    padding: 20px;
-    width: 280px;
-    height: 190px;
+.content-carrossel figure {
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -125px;
+    margin-top: -125px;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    border-radius: 15px;
 }
 
-i {
-    font-size: 20px;
-    color: #175cf0;
-}
-
-.numero {
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.texto {
-    font-size: 1rem;
-    color: rgb(65, 65, 65);
-}
-
-.agrupa2cards {
-    display: flex;
-    max-width: 90%;
-    height: auto;
-    margin: 0 auto;
-    gap: 50px;
-}
-
-.cards-inferiores {
-    display: flex;
-    align-items: center;
-    /* Alinha ícone e texto verticalmente */
-    background-color: #fff;
-    border-radius: 12px;
-    /* Bordas mais suaves para combinar com os cards de cima */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    /* Sombra mais leve e moderna */
-    margin: 2rem auto;
-    padding: 20px;
-    max-width: 550px;
-    /* Evita que o card fique largo demais em telas grandes */
-    transition: transform 0.3s ease;
-    border-left: 5px solid var(--primary-color);
-    /* Detalhe lateral com o laranja da GasTech */
-}
-
-.cards-inferiores:hover {
-    transform: translateY(-5px);
-    /* Efeito de flutuação discreto */
-}
-
-/* Estilização do container do ícone/imagem */
-.cards-inferiores div:first-child {
-    flex-shrink: 0;
-    margin-right: 20px;
-    background: rgba(255, 102, 0, 0.1);
-    /* Fundo sutil para o ícone */
-    padding: 15px;
-    border-radius: 10px;
-}
-
-.cards-inferiores img {
-    width: 50px;
-    /* Tamanho fixo para consistência */
-    height: 50px;
-    object-fit: contain;
-}
-
-.agrupa-texto {
-    display: flex;
-    flex-direction: column;
-}
-
-.cards-inferiores h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--dark-bg);
-    /* Azul escuro da marca */
-    margin: 0 0 5px 0;
-}
-
-.cards-inferiores p {
+.content-carrossel figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+    color: #ffc107;
     font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--text-muted);
-    /* Cinza mais suave para leitura */
-    margin: 0;
+    font-weight: 700;
+    /* AJUSTADO: De 'bold' para '700' para precisão com a Montserrat carregada */
+    text-align: center;
+    padding: 15px 10px;
+    box-sizing: border-box;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 5;
+    pointer-events: none;
 }
 
-@media(max-width: 600px) {
-    .secao-diferenciais {
-        height: max-content;
-    }
-
-    .agrupa2cards {
-        flex-direction: column;
-        margin-top: 3rem;
-        padding: 0 10px;
-    }
-
-    .cards-diferenciais {
-        width: 100%;
-        min-width: 320px;
-        max-width: 350px;
-        margin: 0 auto;
-    }
-
-    .cards-inferiores {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px 15px;
-    }
-
-    .cards-inferiores div:first-child {
-        margin-right: 0;
-        margin-bottom: 15px;
-    }
-
-    .cards-inferiores img {
-        width: 80%;
-        height: auto;
-    }
-
-    .agrupa-texto {
-        align-items: center;
-    }
-
+.content-carrossel figure:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-@media(max-width:900px) {
-    .agrupa-cards-diferenciais {
-        grid-template-columns: repeat(auto-fit, 2, 2fr);
-        padding: 10px;
+/* CORRIGIDO: O valor 'play' foi alterado para 'pointer' para manter a validação do CSS correta */
+.content-carrossel[style*="paused"] {
+    cursor: pointer;
+}
+
+/* Configurações dos seletores nth-child mantidas idênticas... */
+.content-carrossel figure:nth-child(1) {
+    transform: rotateY(0deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(2) {
+    transform: rotateY(36deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(3) {
+    transform: rotateY(72deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(4) {
+    transform: rotateY(108deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(5) {
+    transform: rotateY(144deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(6) {
+    transform: rotateY(180deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(7) {
+    transform: rotateY(216deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(8) {
+    transform: rotateY(252deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(9) {
+    transform: rotateY(288deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(10) {
+    transform: rotateY(324deg) translateZ(400px);
+}
+
+.content-carrossel figure:nth-child(11) {
+    transform: rotateY(360deg) translateZ(400px);
+}
+
+/* ==========================================================================
+    OTIMIZAÇÃO DO CARROSSEL 3D PARA DISPOSITIVOS MÓVEIS (CELULARES)
+   ========================================================================== */
+@media (max-width: 576px) {
+    .nossos-servicos-fundo-preto h3 {
+        margin-top: 8rem !important;
+        padding: 0 15px;
+    }
+
+    .nossos-servicos-fundo-preto p {
+        padding: 0 20px;
+    }
+
+    .content-all {
+        width: 140px;
+        height: 160px;
+        perspective: 1000px;
+        margin: 50px auto 120px;
+    }
+
+    .content-carrossel figure {
+        width: 125px;
+        height: 150px;
+        margin-left: -62.5px;
+        margin-top: -75px;
+    }
+
+    /* Estrutura do raio mobile mantida idêntica... */
+    .content-carrossel figure:nth-child(1) {
+        transform: rotateY(0deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(2) {
+        transform: rotateY(36deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(3) {
+        transform: rotateY(72deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(4) {
+        transform: rotateY(108deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(5) {
+        transform: rotateY(144deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(6) {
+        transform: rotateY(180deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(7) {
+        transform: rotateY(216deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(8) {
+        transform: rotateY(252deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(9) {
+        transform: rotateY(288deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(10) {
+        transform: rotateY(324deg) translateZ(220px);
+    }
+
+    .content-carrossel figure:nth-child(11) {
+        transform: rotateY(360deg) translateZ(220px);
+    }
+
+    .content-carrossel figcaption {
+        font-size: 0.75rem;
+        padding: 6px 4px;
     }
 }:root {
     --primary-color: #ff6600;
@@ -867,7 +941,7 @@ i {
     padding: 100px 20px;
     background-color: var(--bg-section);
     overflow: hidden;
-    height: 120vh;
+    /* REMOVIDO: height: 120vh retirado para evitar quebras de layout e conteúdos ocultos */
 }
 
 #depoimentos h2 {
@@ -875,6 +949,8 @@ i {
     text-align: center;
     margin: -80px auto 25px auto;
     z-index: 3;
+    font-weight: 800;
+    /* OPCIONAL: Força o h2 no peso máximo para combinar com o h1 do banner */
 }
 
 .depoimentos-grid {
@@ -928,33 +1004,25 @@ i {
     flex-grow: 1;
 }
 
-/* Base das Aspas */
+/* Base das Aspas - Nota: o uso do Serifado "Georgia" aqui está correto por estética */
 .conteudo::before {
     content: '“';
     position: absolute;
     top: -10px;
-    /* Ajustado para flutuar melhor */
     left: 5px;
-    /* Ajustado para não colar na borda */
     font-size: 10rem;
-    /* Aumentei para ficar bem impactante */
     color: rgba(255, 102, 0, 0.15);
-    /* Cor suave fixa */
     font-family: Georgia, serif;
     font-weight: bold;
     line-height: 1;
     z-index: 0;
     transition: all 0.5s ease;
-    /* Permite que a animação seja suave */
     pointer-events: none;
-    /* Garante que não atrapalhe cliques */
 }
 
-/* Gatilho da Animação no Hover */
 .depoimento-card:hover .conteudo::before {
     transform: rotate(-15deg) scale(1.1);
     color: rgba(255, 102, 0, 0.3);
-    /* Dá um leve destaque no hover */
 }
 
 .estrelas {
@@ -972,6 +1040,8 @@ i {
     font-size: 0.98rem;
     position: relative;
     z-index: 1;
+    font-weight: 400;
+    /* Garante o peso padrão da Montserrat */
 }
 
 .autor {
@@ -984,7 +1054,8 @@ i {
     display: block;
     color: var(--dark-bg);
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 700;
+    /* ALTERADO: Mudado de 600 para 700 para consistência técnica */
     margin-bottom: 3px;
 }
 
@@ -992,6 +1063,7 @@ i {
     color: var(--primary-color);
     font-size: 0.8rem;
     font-weight: 700;
+    /* MANTIDO: Peso 700 mapeado perfeitamente */
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -1000,16 +1072,13 @@ i {
 .reveal {
     opacity: 0;
     transform: translateY(30px);
-    /* Começa um pouco abaixo */
     transition: all 0.8s ease-out;
-    /* Velocidade da revelação */
 }
 
 /* Estado Ativo (Quando o JS entra em ação) */
 .reveal.active {
     opacity: 1;
     transform: translateY(0);
-    /* Sobe para a posição original */
 }
 
 @media (max-width: 768px) {
@@ -1033,220 +1102,23 @@ i {
         font-size: 1.8rem;
         margin-bottom: 40px;
     }
-}@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-
-.roda-pe {
-    background-color: #000;
-    padding: 30px 15px;
-    color: #fff;
-    font-family: 'Roboto', sans-serif;
-    border-top: 1.8mm ridge #a793933d;
-}
-
-.conteudo-roda-pe {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    text-align: center;
-}
-
-.titulo-roda-pe h1 {
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-}
-
-.titulo-roda-pe p {
-    font-size: 1.1rem;
-    padding: 0 10px;
-    margin-top: 10px;
-}
-
-.links-navegacao-roda-pe ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.links-navegacao-roda-pe li {
-    margin: 10px 0;
-    text-align: center;
-}
-
-.links-navegacao-roda-pe a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 1.1rem;
-    transition: color 0.3s;
-    background: transparent;
-}
-
-.links-navegacao-roda-pe a:hover {
-    color: #0d3ca0;
-}
-
-.agrupa-links-redes-sociais {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-    max-width: 300px;
-    width: 100%;
-    height: 150px;
-}
-
-/* Container das redes sociais no rodapé */
-.redes-sociais-roda-pe {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-/* Estilo base dos ícones */
-.redes-sociais-roda-pe a {
-    margin: 0 10px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    text-decoration: none;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-/* Instagram */
-.redes-sociais-roda-pe a[href*="instagram"] {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-    color: #fff;
-}
-
-/* Facebook */
-.redes-sociais-roda-pe a[href*="facebook"] {
-    background-color: #1877f2;
-    color: #fff;
-}
-
-/* WhatsApp */
-.redes-sociais-roda-pe a[href*="wa.me"] {
-    background-color: #25d366;
-    color: #fff;
-}
-
-/* Ícones */
-.redes-sociais-roda-pe i {
-    color: #fff;
-    font-size: clamp(14px, 2.5vw, 18px);
-}
-
-
-/* Hover */
-.redes-sociais-roda-pe a:hover {
-    transform: scale(1.1);
-    filter: brightness(1.2);
-}
-
-.footer-email {
-    text-align: center;
-    margin-top: 10px;
-    font-family: 'Roboto', sans-serif;
-    font-size: 1.2rem;
-    color: #ffffff;
-    opacity: 0.85;
-}
-
-.footer-email a {
-    text-decoration: none;
-    color: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: opacity 0.3s ease;
-}
-
-.footer-email a:hover {
-    opacity: 1;
-}
-
-.footer-email i {
-    font-size: 16px;
-    color: #ffffff;
-}
-
-.ecopy {
-    margin-top: 20px;
-    text-align: center;
-}
-
-.ecopy p {
-    font-size: 1rem;
-    color: #fff;
-    padding-top: 20px;
-}
-
-.ecopy::before {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 1px;
-    background-color: #fff;
-    margin: 0 auto 15px;
-}
-
-@media (min-width: 768px) {
-    .conteudo-roda-pe {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-        max-width: 1200px;
-        margin: 0 auto;
-        align-items: flex-start;
-    }
-
-    .titulo-roda-pe,
-    .agrupa-links-navegacao,
-    .agrupa-links-redes-sociais {
-        width: 30%;
-    }
-
-    .redes-sociais-roda-pe {
-        justify-content: flex-start;
-        gap: 15px;
-    }
-
-
-    .ecopy {
-        padding: 10px 0;
-    }
-
-    .ecopy::before {
-        width: 85%;
-        margin-bottom: 10px;
-    }
-}
-
-@media (max-width: 414px) {
-    .ecopy p {
-        font-size: 0.9rem;
-    }
 }.contato {
     height: auto;
     width: 100%;
-    background-image: url('../assets/imagem-logo1.webp');
+    background-image: url('../assets/logo-form.jpeg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    object-fit: cover;
     position: relative;
+    padding: 4rem 0;
 }
 
+/* Camada escura que fica entre a imagem e o texto */
 .contato::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.466);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85));
     z-index: 1;
 }
 
@@ -1257,53 +1129,105 @@ i {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
+    z-index: 2;
 }
 
 .conteudo-contato h2 {
     color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
     font-size: clamp(2rem, 5vw, 3.5rem);
-    margin-top: 4rem;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     text-align: center;
     padding: 0 5px;
-    z-index: 2;
-    position: relative;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .conteudo-contato p {
-    font-size: clamp(1.4rem, 3vw, 1.4rem);
-    color: #fff;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 40px;
     padding: 5px;
     width: 90%;
+    max-width: 800px;
     text-align: center;
-    z-index: 2;
-    position: relative;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
 }
 
+/* Labels do formulário */
+
+.conteudo-contato label,
+.conteudo-contato .form-group label {
+    color: #ffffff !important;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    display: block;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Inputs com melhor feedback visual */
+.conteudo-contato input,
+.conteudo-contato textarea {
+    font-family: inherit;
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid rgba(255, 152, 0, 0.3) !important;
+    border-radius: 6px;
+    padding: 12px;
+    transition: border-color 0.3s ease;
+}
+
+.conteudo-contato input:focus,
+.conteudo-contato textarea:focus {
+    border-color: #ff9800 !important;
+    outline: none;
+}
+
+/* Seus Botões originais (WhatsApp e E-mail) */
 .conteudo-contato button {
+    font-family: inherit;
     padding: 15px 30px;
     font-size: 1.1rem;
+    font-weight: 700;
     background-color: #A32D00;
     border: none;
     border-radius: 30px;
     color: #fff;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .conteudo-contato button:hover {
     background-color: #e03e00;
+    transform: translateY(-2px);
 }
 
-@media(max-width:600px) {
+/* --- Responsividade Inteligente --- */
+@media(max-width: 768px) {
     .contato {
-        margin-top: 3rem;
-        background-size: 100% 100%;
-        background-position: center;
-        background-repeat: no-repeat;
+        padding: 2.5rem 0;
     }
-}#form-contato {
+
+    .botoes-contato {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+}/* Força os elementos de form a usarem a Montserrat do resto do site */
+#form-contato input,
+#form-contato textarea,
+#form-contato button,
+#form-contato label {
+    font-family: 'Montserrat', sans-serif;
+}
+
+#form-contato {
     width: 800px;
     margin: 20px auto 50px;
     padding: 30px;
@@ -1432,6 +1356,218 @@ label.consentimento a {
         height: auto;
         box-sizing: border-box;
         font-size: 0.8rem;
+    }
+}.roda-pe {
+    background-color: #000;
+    padding: 30px 15px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    border-top: 1px solid rgba(167, 147, 147, 0.2);
+}
+
+.conteudo-roda-pe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.titulo-roda-pe .paragrafo-info-footer {
+    font-size: 1.1rem;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: 0.1rem;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.links-navegacao-roda-pe ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.links-navegacao-roda-pe li {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.links-navegacao-roda-pe a {
+    color: #fff;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    background: transparent;
+    font-weight: 700;
+}
+
+.links-navegacao-roda-pe a:hover {
+    color: #ff9800;
+}
+
+.agrupa-links-redes-sociais {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 300px;
+    width: 100%;
+    height: 150px;
+}
+
+/* Container das redes sociais no rodapé */
+.redes-sociais-roda-pe {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Estilo base dos ícones */
+.redes-sociais-roda-pe a {
+    margin: 0 10px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Instagram */
+.redes-sociais-roda-pe a[href*="instagram"] {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    color: #fff;
+}
+
+/* Facebook */
+.redes-sociais-roda-pe a[href*="facebook"] {
+    background-color: #1877f2;
+    color: #fff;
+}
+
+/* WhatsApp */
+.redes-sociais-roda-pe a[href*="wa.me"] {
+    background-color: #25d366;
+    color: #fff;
+}
+
+/* Ícones */
+.redes-sociais-roda-pe i {
+    color: #fff;
+    font-size: clamp(14px, 2.5vw, 18px);
+}
+
+/* Hover */
+.redes-sociais-roda-pe a:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.footer-email {
+    text-align: center;
+    margin-top: 10px;
+    font-family: 'Roboto', sans-serif;
+    /* Lembre-se de unificar a chamada da Roboto no seu <link> do HTML principal se for mantê-la */
+    font-size: 1.2rem;
+    color: #ffffff;
+    opacity: 0.85;
+}
+
+.footer-email a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.3s ease;
+    font-weight: 400;
+}
+
+.footer-email a:hover {
+    opacity: 1;
+}
+
+.footer-email i {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.ecopy {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.ecopy p {
+    font-size: 1rem;
+    color: #fff;
+    padding-top: 20px;
+    font-weight: 400;
+}
+
+.ecopy::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    /* ALTERADO: Uma linha branca pura com opacidade fica muito mais suave sobre o fundo preto */
+    margin: 0 auto 15px;
+}
+
+/* Responsividade Desktop */
+@media (min-width: 768px) {
+    .conteudo-roda-pe {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: flex-start;
+    }
+
+    .titulo-roda-pe,
+    .links-navegacao-roda-pe,
+    /* CORREÇÃO: Alinhado o seletor correto para a coluna de links */
+    .agrupa-links-redes-sociais {
+        width: 30%;
+    }
+
+    .links-navegacao-roda-pe li {
+        text-align: left;
+        /* No desktop, os links alinham à esquerda acompanhando o título */
+    }
+
+    .redes-sociais-roda-pe {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .ecopy {
+        padding: 10px 0;
+    }
+
+    .ecopy::before {
+        width: 100%;
+        /* Expande a linha divisória no desktop para abraçar o layout de ponta a ponta */
+        margin-bottom: 10px;
+    }
+}
+
+/* Responsividade Mobile Pequeno */
+@media (max-width: 414px) {
+    .ecopy p {
+        font-size: 0.9rem;
+    }
+
+    .conteudo-roda-pe .logo {
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
     }
 }.cookie-banner {
     position: fixed;
