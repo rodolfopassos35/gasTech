@@ -63,34 +63,38 @@
     /* Laranja da marca no hover */
 }
 
-.card img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
+/* Centralização e ajuste fino do SVG */
+.card svg {
+    display: block;
     margin: 10px auto 20px auto;
-    /* Aumentado levemente a margem inferior para dar respiro */
-    transition: transform 0.3s ease-in-out;
+    overflow: visible;
 }
 
-.card:hover .card img {
-    transform: scale(1.05);
-    /* Sutil efeito de zoom na imagem/ícone quando o usuário passa o mouse no card */
+/* Animação fluida nos caminhos internos do SVG */
+.card svg rect,
+.card svg path {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-origin: center;
+    transform-box: fill-box;
 }
 
-/* Mantendo a classe específica caso use em algum card com calculadora de orçamentos */
-.icon-calculadora {
-    width: 100px;
-    height: 100px;
+.card:hover svg rect,
+.card:hover svg path {
+    transform: scale(1.08);
 }
 
+/* Alinhamento uniforme da linha do título */
 .card h3 {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    /* MANTIDO: Peso mapeado perfeitamente */
     color: #1a1a1a;
     margin-bottom: 15px;
     text-align: center;
-    /* Centraliza o título para acompanhar o fluxo da imagem */
+    min-height: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
 }
 
 .card p {

@@ -360,7 +360,9 @@ html body header.topo {
 
 html body header.topo.escondido {
     transform: translateY(-100%) !important;
-}.secao-servicos {
+}
+
+.secao-servicos {
     height: auto;
     width: 100%;
     background-color: #fff;
@@ -425,34 +427,38 @@ html body header.topo.escondido {
     /* Laranja da marca no hover */
 }
 
-.card img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
+/* Centralização e ajuste fino do SVG */
+.card svg {
+    display: block;
     margin: 10px auto 20px auto;
-    /* Aumentado levemente a margem inferior para dar respiro */
-    transition: transform 0.3s ease-in-out;
+    overflow: visible;
 }
 
-.card:hover .card img {
-    transform: scale(1.05);
-    /* Sutil efeito de zoom na imagem/ícone quando o usuário passa o mouse no card */
+/* Animação fluida nos caminhos internos do SVG */
+.card svg rect,
+.card svg path {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-origin: center;
+    transform-box: fill-box;
 }
 
-/* Mantendo a classe específica caso use em algum card com calculadora de orçamentos */
-.icon-calculadora {
-    width: 100px;
-    height: 100px;
+.card:hover svg rect,
+.card:hover svg path {
+    transform: scale(1.08);
 }
 
+/* Alinhamento uniforme da linha do título */
 .card h3 {
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
-    /* MANTIDO: Peso mapeado perfeitamente */
     color: #1a1a1a;
     margin-bottom: 15px;
     text-align: center;
-    /* Centraliza o título para acompanhar o fluxo da imagem */
+    min-height: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
 }
 
 .card p {
@@ -490,7 +496,9 @@ html body header.topo.escondido {
     font-size: 0.95rem;
     color: rgb(65, 65, 65);
     font-weight: 400;
-}:root {
+}
+
+:root {
     --primary-orange: #ff6600;
     /* Laranja da Logo */
     --primary-blue: #175cf0;
@@ -683,7 +691,9 @@ html body header.topo.escondido {
         margin-right: 0;
         margin-bottom: 20px;
     }
-}.nossos-servicos-fundo-preto {
+}
+
+.nossos-servicos-fundo-preto {
     width: 100%;
     position: relative;
     background: #000;
@@ -929,7 +939,9 @@ html body header.topo.escondido {
         font-size: 0.75rem;
         padding: 6px 4px;
     }
-}:root {
+}
+
+:root {
     --primary-color: #ff6600;
     --dark-bg: #2c3e50;
     --text-main: #333;
@@ -1102,7 +1114,9 @@ html body header.topo.escondido {
         font-size: 1.8rem;
         margin-bottom: 40px;
     }
-}.contato {
+}
+
+.contato {
     height: auto;
     width: 100%;
     background-image: url('../assets/logo-form.jpeg');
@@ -1219,7 +1233,9 @@ html body header.topo.escondido {
         flex-direction: column;
         gap: 15px;
     }
-}/* Força os elementos de form a usarem a Montserrat do resto do site */
+}
+
+/* Força os elementos de form a usarem a Montserrat do resto do site */
 #form-contato input,
 #form-contato textarea,
 #form-contato button,
@@ -1357,7 +1373,9 @@ label.consentimento a {
         box-sizing: border-box;
         font-size: 0.8rem;
     }
-}.roda-pe {
+}
+
+.roda-pe {
     background-color: #000;
     padding: 30px 15px;
     color: #fff;
@@ -1569,7 +1587,9 @@ label.consentimento a {
         align-items: center;
         margin: 0 auto;
     }
-}.cookie-banner {
+}
+
+.cookie-banner {
     position: fixed;
     bottom: 20px;
     left: 20px;
@@ -1604,7 +1624,9 @@ label.consentimento a {
 
 .cookie-banner button:hover {
     background-color: #45a049;
-}.back-to-top {
+}
+
+.back-to-top {
     position: fixed;
     bottom: 60px;
     /* Alinhado verticalmente com o Whats */
