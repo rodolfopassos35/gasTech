@@ -150,6 +150,65 @@
     transform: translateY(0);
 }
 
+.resumo-google {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin: 0 auto 20px auto;
+}
+
+.resumo-google strong {
+    color: var(--dark-bg);
+}
+
+.conteudo {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    position: relative;
+    flex-grow: 1;
+}
+
+.texto-depoimento {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-size: 0.98rem;
+    position: relative;
+    z-index: 1;
+    font-weight: 400;
+    flex-grow: 1;
+}
+
+.autor {
+    margin-top: auto;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.depoimentos-cta {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.depoimentos-cta a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.depoimentos-cta a:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
 @media (max-width: 768px) {
     .depoimentos-section {
         padding: 60px 15px;

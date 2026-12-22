@@ -1,131 +1,129 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // 1. ESCONDER TOPO NO RODAPÉ & BOTÃO WHATSAPP
+  // ==========================================
+  const iconeWhats = document.querySelector(".icone-whats-animado");
+  const topo = document.querySelector(".topo");
+  const rodape = document.querySelector(".roda-pe");
 
-    // ==========================================
-    // 1. CONTROLE DO CARROSSEL 3D (PAUSA/PLAY)
-    // ==========================================
-    const carrossel = document.querySelector(".content-carrossel");
-
-    if (carrossel) {
-        let isPaused = false;
-
-        const toggleCarrossel = () => {
-            isPaused = !isPaused;
-            if (isPaused) {
-                carrossel.style.animationPlayState = "paused";
-                carrossel.setAttribute("aria-live", "polite");
-            } else {
-                carrossel.style.animationPlayState = "running";
-                carrossel.setAttribute("aria-live", "off");
-            }
-        };
-
-        carrossel.addEventListener("click", toggleCarrossel);
-        carrossel.addEventListener("touchend", (e) => {
-            e.preventDefault();
-            toggleCarrossel();
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          if (iconeWhats) {
+            iconeWhats.classList.toggle("mostrar", scrollY > 100);
+            iconeWhats.classList.toggle("escondido", scrollY <= 100);
+          }
+          ticking = false;
         });
-    }
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
 
-    // ==========================================
-    // 2. PROTEÇÃO PARA BOTÕES ANTIGOS (Onde dava o erro!)
-    // ==========================================
-    // Se esses botões (btnEsquerda/btnDireita) existirem em alguma página, eles funcionam. 
-    // Se não existirem, o código segue em frente sem quebrar!
-    const btnEsquerda = document.querySelector(".btn-esquerda") || document.getElementById("btn-esquerda");
-    if (btnEsquerda) {
-        btnEsquerda.addEventListener("click", () => {
-            if (typeof index !== "undefined" && index > 0) {
-                index--;
-                if (typeof atualizarCarrossel === "function") atualizarCarrossel();
-            }
+  if (topo && rodape) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            topo.classList.add("escondido");
+          } else {
+            topo.classList.remove("escondido");
+          }
         });
+      },
+      {
+        root: null,
+        threshold: 0.01,
+      },
+    );
+
+    observer.observe(rodape);
+  }
+
+  // ==========================================
+  // 2. ENVIO DO FORMULÁRIO PARA O WHATSAPP
+  // ==========================================
+  const btnWhats = document.getElementById("btn-whatsapp");
+  if (btnWhats) {
+    btnWhats.addEventListener("click", () => {
+      const elNome = document.getElementById("nome");
+      const elTelefone = document.getElementById("telefone");
+      const elMensagem = document.getElementById("mensagem");
+
+      if (!elNome || !elTelefone || !elMensagem) return;
+
+      const nome = elNome.value.trim();
+      const telefone = elTelefone.value.trim();
+      const mensagem = elMensagem.value.trim();
+
+      if (!nome || !telefone || !mensagem) {
+        alert("Preencha todos os campos antes de enviar.");
+        return;
+      }
+
+      const texto = `Olá, meu nome é ${nome}. Telefone: ${telefone}. Mensagem: ${mensagem}`;
+      const url = `https://wa.me/5519986005315?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    });
+  }
+
+  // ==========================================
+  // 3. FILTRO E EXPANSÃO DA GRADE DE OBRAS
+  // ==========================================
+  const botoes = document.querySelectorAll(".filtro-btn");
+  const cards = Array.from(document.querySelectorAll(".obra-item"));
+  const toggleBtn = document.getElementById("toggle-obras");
+  const LIMITE_INICIAL = 6;
+
+  let filtroAtual = "todas";
+  let expandido = false;
+
+  function renderObras() {
+    const combinados = cards.filter(
+      (card) =>
+        filtroAtual === "todas" || card.dataset.categoria === filtroAtual,
+    );
+
+    cards.forEach((card) => card.classList.add("escondida"));
+    combinados.forEach((card, idx) => {
+      if (expandido || filtroAtual !== "todas" || idx < LIMITE_INICIAL) {
+        card.classList.remove("escondida");
+      }
+    });
+
+    if (!toggleBtn) return;
+    if (filtroAtual !== "todas" || combinados.length <= LIMITE_INICIAL) {
+      toggleBtn.style.display = "none";
+    } else {
+      toggleBtn.style.display = "inline-block";
+      toggleBtn.textContent = expandido
+        ? "Mostrar menos"
+        : `Ver todas as ${combinados.length} obras`;
     }
+  }
 
-    const btnDireita = document.querySelector(".btn-direita") || document.getElementById("btn-direita");
-    if (btnDireita) {
-        btnDireita.addEventListener("click", () => {
-            // Adapte para a sua lógica antiga se ainda usar em outra página
-            if (typeof index !== "undefined") {
-                index++;
-                if (typeof atualizarCarrossel === "function") atualizarCarrossel();
-            }
-        });
-    }
+  botoes.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filtroAtual = btn.dataset.filtro;
+      expandido = false;
+      botoes.forEach((b) => b.classList.toggle("ativo", b === btn));
+      renderObras();
+    });
+  });
 
-    // ==========================================
-    // 3. ESCONDER TOPO NO RODAPÉ & BOTÃO WHATSAPP
-    // ==========================================
-    const iconeWhats = document.querySelector(".icone-whats-animado");
-    const topo = document.querySelector(".topo");
-    const rodape = document.querySelector(".roda-pe");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      expandido = !expandido;
+      renderObras();
+    });
+  }
 
-    // 3.1. Controle de rolagem do ícone do WhatsApp
-    let ticking = false;
-    window.addEventListener("scroll", () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                const scrollY = window.scrollY;
-                if (iconeWhats) {
-                    iconeWhats.classList.toggle("mostrar", scrollY > 100);
-                    iconeWhats.classList.toggle("escondido", scrollY <= 100);
-                }
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }, { passive: true });
-
-    // 3.2. Controle do Topo Fixo (Intersection Observer)
-    if (topo && rodape) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    topo.classList.add("escondido");
-                } else {
-                    topo.classList.remove("escondido");
-                }
-            });
-        }, {
-            root: null,
-            threshold: 0.01 // Recolhe o menu assim que o rodapé aponta na tela
-        });
-
-        observer.observe(rodape);
-    }
-
-    // ==========================================
-    // 4. ENVIO DO FORMULÁRIO PARA O WHATSAPP
-    // ==========================================
-    const btnWhats = document.getElementById('btn-whatsapp');
-    if (btnWhats) {
-        btnWhats.addEventListener('click', () => {
-            const elNome = document.getElementById('nome');
-            const elTelefone = document.getElementById('telefone');
-            const elMensagem = document.getElementById('mensagem');
-
-            if (!elNome || !elTelefone || !elMensagem) return;
-
-            const nome = elNome.value.trim();
-            const telefone = elTelefone.value.trim();
-            const mensagem = elMensagem.value.trim();
-
-            if (!nome || !telefone || !mensagem) {
-                alert("Preencha todos os campos antes de enviar.");
-                return;
-            }
-
-            const texto = `Olá, meu nome é ${nome}. Telefone: ${telefone}. Mensagem: ${mensagem}`;
-            const url = `https://wa.me/5519986005315?text=${encodeURIComponent(texto)}`;
-            window.open(url, '_blank');
-        });
-    }
-});
-
-// ==========================================
-// 5. INICIALIZAÇÃO GERAL
-// ==========================================
-window.addEventListener('load', () => {
-    if (typeof medirDimensoes === "function") {
-        medirDimensoes();
-    }
+  if (cards.length) {
+    renderObras();
+  }
 });

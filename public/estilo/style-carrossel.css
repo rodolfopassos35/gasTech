@@ -1,247 +1,146 @@
-.nossos-servicos-fundo-preto {
-    width: 100%;
-    position: relative;
-    background: #000;
-    z-index: 2;
-    overflow: hidden;
-    padding-bottom: 100px;
+.secao-obras {
+    padding: 88px 5%;
+    background: #f4f7fb;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.nossos-servicos-fundo-preto h3 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: #fff;
-    text-align: center;
-    width: 100%;
-    margin: 5rem auto 1rem;
-    z-index: 3;
-    position: relative;
-}
-
-.nossos-servicos-fundo-preto p {
-    text-align: center;
-    color: #fff;
-    font-size: clamp(1.2rem, 3vw, 1.4rem);
-    max-width: 100%;
+.container-obras {
+    max-width: 1200px;
     margin: 0 auto;
-    z-index: 3;
-    position: relative;
 }
 
-/* ==========================================================================
-    ESTRUTURA DO CARROSSEL (Efeito 3D Rotativo)
-   ========================================================================== */
-.content-all {
-    width: 300px;
-    height: 300px;
-    perspective: 1500px;
-    position: relative;
-    margin: 80px auto;
-    z-index: 3;
-}
-
-.content-carrossel {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    transform-style: preserve-3d;
-    animation: rotar 20s linear infinite;
-    will-change: transform;
-    /* UNIFICADO AQUI: Melhor para a organização e minificação */
-}
-
-@keyframes rotar {
-    from {
-        transform: rotateY(0deg);
-    }
-
-    to {
-        transform: rotateY(360deg);
-    }
-}
-
-.content-carrossel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 15px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-    -webkit-box-reflect: below 5px linear-gradient(transparent, transparent, rgba(255, 255, 255, 0.25));
-}
-
-.content-carrossel:hover {
-    animation-play-state: paused;
-    cursor: pointer;
-}
-
-.content-carrossel figure:hover img {
-    filter: brightness(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    transition: all 0.3s ease;
-}
-
-.content-carrossel figure {
-    width: 250px;
-    height: 250px;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    margin-left: -125px;
-    margin-top: -125px;
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
-    border-radius: 15px;
-}
-
-.content-carrossel figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
-    color: #ffc107;
-    font-size: 0.95rem;
-    font-weight: 700;
-    /* AJUSTADO: De 'bold' para '700' para precisão com a Montserrat carregada */
+.cabecalho-obras {
     text-align: center;
-    padding: 15px 10px;
-    box-sizing: border-box;
-    border-bottom-left-radius: 15px;
-    border-bottom-right-radius: 15px;
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-    z-index: 5;
-    pointer-events: none;
+    max-width: 820px;
+    margin: 0 auto 32px;
 }
 
-.content-carrossel figure:hover figcaption {
-    opacity: 1;
-    transform: translateY(0);
+.cabecalho-obras h2 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 14px;
 }
 
-/* CORRIGIDO: O valor 'play' foi alterado para 'pointer' para manter a validação do CSS correta */
-.content-carrossel[style*="paused"] {
+.cabecalho-obras b {
+    color: #175cf0;
+}
+
+.filtros-obras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.filtro-btn {
+    background: #fff;
+    color: #2c3e50;
+    border: 1px solid #d7dfe9;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-/* Configurações dos seletores nth-child mantidas idênticas... */
-.content-carrossel figure:nth-child(1) {
-    transform: rotateY(0deg) translateZ(400px);
+.filtro-btn.ativo,
+.filtro-btn:hover {
+    background: #ff6600;
+    border-color: #ff6600;
+    color: #fff;
 }
 
-.content-carrossel figure:nth-child(2) {
-    transform: rotateY(36deg) translateZ(400px);
+.grade-obras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 24px;
 }
 
-.content-carrossel figure:nth-child(3) {
-    transform: rotateY(72deg) translateZ(400px);
+.obra-item {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.content-carrossel figure:nth-child(4) {
-    transform: rotateY(108deg) translateZ(400px);
+.obra-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
 }
 
-.content-carrossel figure:nth-child(5) {
-    transform: rotateY(144deg) translateZ(400px);
+.obra-item.escondida {
+    display: none;
 }
 
-.content-carrossel figure:nth-child(6) {
-    transform: rotateY(180deg) translateZ(400px);
+.obra-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
 }
 
-.content-carrossel figure:nth-child(7) {
-    transform: rotateY(216deg) translateZ(400px);
+.obra-item figcaption {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    align-items: center;
 }
 
-.content-carrossel figure:nth-child(8) {
-    transform: rotateY(252deg) translateZ(400px);
+.obra-tag {
+    grid-column: 1 / -1;
+    justify-self: start;
+    background: rgba(23, 92, 240, 0.1);
+    color: #175cf0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
 }
 
-.content-carrossel figure:nth-child(9) {
-    transform: rotateY(288deg) translateZ(400px);
+.obra-item h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
 }
 
-.content-carrossel figure:nth-child(10) {
-    transform: rotateY(324deg) translateZ(400px);
+.obra-cidade {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ff6600;
+    white-space: nowrap;
 }
 
-.content-carrossel figure:nth-child(11) {
-    transform: rotateY(360deg) translateZ(400px);
+.rodape-obras {
+    text-align: center;
+    margin-top: 34px;
 }
 
-/* ==========================================================================
-    OTIMIZAÇÃO DO CARROSSEL 3D PARA DISPOSITIVOS MÓVEIS (CELULARES)
-   ========================================================================== */
-@media (max-width: 576px) {
-    .nossos-servicos-fundo-preto h3 {
-        margin-top: 8rem !important;
-        padding: 0 15px;
-    }
+.btn-obras-secundario {
+    background: #fff;
+    color: #1a1a1a;
+    border: 1.5px solid #ff6600;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
 
-    .nossos-servicos-fundo-preto p {
-        padding: 0 20px;
-    }
-
-    .content-all {
-        width: 140px;
-        height: 160px;
-        perspective: 1000px;
-        margin: 50px auto 120px;
-    }
-
-    .content-carrossel figure {
-        width: 125px;
-        height: 150px;
-        margin-left: -62.5px;
-        margin-top: -75px;
-    }
-
-    /* Estrutura do raio mobile mantida idêntica... */
-    .content-carrossel figure:nth-child(1) {
-        transform: rotateY(0deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(2) {
-        transform: rotateY(36deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(3) {
-        transform: rotateY(72deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(4) {
-        transform: rotateY(108deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(5) {
-        transform: rotateY(144deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(6) {
-        transform: rotateY(180deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(7) {
-        transform: rotateY(216deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(8) {
-        transform: rotateY(252deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(9) {
-        transform: rotateY(288deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(10) {
-        transform: rotateY(324deg) translateZ(220px);
-    }
-
-    .content-carrossel figure:nth-child(11) {
-        transform: rotateY(360deg) translateZ(220px);
-    }
-
-    .content-carrossel figcaption {
-        font-size: 0.75rem;
-        padding: 6px 4px;
-    }
+.btn-obras-secundario:hover {
+    background: #ff6600;
+    color: #fff;
 }
